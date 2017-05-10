@@ -58,10 +58,11 @@ IPredicate<Integer> predicate = LambdaUtil.PredicateBuilder((Integer a) -> a >= 
 		    
 // !((a >= 5 && a < 10) || (a >= 200 && a < 300))
 IPredicate<Integer> predicate = LambdaUtil.PredicateBuilder(
-                    LambdaUtil.PredicateBuilder((Integer a) -> a >= 5).and(a -> a < 10).get()).
-                    or(LambdaUtil.PredicateBuilder((Integer a) -> a >= 200).and(a -> a < 300).get()).
-                    negative().
-                    get();
+                                         LambdaUtil.PredicateBuilder((Integer a) -> a >= 5).and(a -> a < 10).get()).
+                                     or(
+                                         LambdaUtil.PredicateBuilder((Integer a) -> a >= 200).and(a -> a < 300).get()).
+                                     negative().
+                                     get();
 		    
 // BiPredicate support!
 LambdaUtil.PredicateBuilder((Integer a, Integer b) -> a + b > 0).and((Integer a,Integer b) -> a >= b).get();
@@ -73,14 +74,14 @@ ComparatorBuilder support <B>null</B> value.<br> We can control null priority us
 
 ```java
 List<SubjectRelation> subjectRelationList = Arrays.asList(
-                new SubjectRelation(1, 1001, "Doohyun Nam", 1)
-                , new SubjectRelation(1, 1002, "Dolkin", 2)
-                , new SubjectRelation(1, 1003, "hshawng", 1)
-                , new SubjectRelation(1, 1004, "spKwon", 1)
-                , new SubjectRelation(2, 1005, "redCamel", 3)
-                , new SubjectRelation(2, 1006, "broDuck", 4)
-                , new SubjectRelation(3, 1005, null, 3)
-        );
+                                                new SubjectRelation(1, 1001, "Doohyun Nam", 1)
+                                                , new SubjectRelation(1, 1002, "Dolkin", 2)
+                                                , new SubjectRelation(1, 1003, "hshawng", 1)
+                                                , new SubjectRelation(1, 1004, "spKwon", 1)
+                                                , new SubjectRelation(2, 1005, "redCamel", 3)
+                                                , new SubjectRelation(2, 1006, "broDuck", 4)
+                                                , new SubjectRelation(3, 1005, null, 3)
+                                            );
 	
 // order by companySubjectSn, memberName DESC
 Observable.fromIterable(subjectRelationList).sorted(
@@ -98,11 +99,11 @@ Observable.fromIterable(subjectRelationList).sorted(
 Check, <B>ComparatorBuilder</B>. That is comparator, which is comparing between member val in Object.<br/>
 
 ```java
-LambdaUtil.ComparatorBuilder(SubjectRelation::getMemberName,LambdaUtil.
-			ComparatorBuilder((String a, String b) -> a.compareTo(b)).
-				nullsFirst().
-				reversed().
-				get());
+LambdaUtil.ComparatorBuilder(SubjectRelation::getMemberName
+                            , LambdaUtil.ComparatorBuilder((String a, String b) -> a.compareTo(b)).
+				     nullsFirst().
+				     reversed().
+				     get());
 				
 ```
 
@@ -341,4 +342,3 @@ Calendar calendar = TimeUtil.GetCalendar();
         
 System.out.println(TimeUtil.GetHour24(calendar));
 ```
-
