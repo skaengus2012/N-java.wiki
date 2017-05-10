@@ -343,7 +343,7 @@ Calendar calendar = TimeUtil.GetCalendar();
 System.out.println(TimeUtil.GetHour24(calendar));
 ```
 
-# CheckUil
+# CheckUtil
 We usually use exception for throwing some case.
 You probably have used it like the example below.
 
