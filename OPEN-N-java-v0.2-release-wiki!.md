@@ -342,3 +342,9 @@ Calendar calendar = TimeUtil.GetCalendar();
         
 System.out.println(TimeUtil.GetHour24(calendar));
 ```
+
+# CheckUil
+We usually use exception for throwing some situation.
+You probably have used it like the example below.
+```java
+₩₩₩
