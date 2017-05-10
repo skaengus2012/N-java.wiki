@@ -344,7 +344,35 @@ System.out.println(TimeUtil.GetHour24(calendar));
 ```
 
 # CheckUil
-We usually use exception for throwing some situation.
+We usually use exception for throwing some case.
 You probably have used it like the example below.
+
 ```java
-₩₩₩
+// This example is some case.
+if (object == null) {
+   throw new MessageException("Occurred Error! Please ask administrator!");
+}
+```
+
+I want to use short code for this case, so I made CheckUtil.<br/>
+Please reference next.<br/>
+
+```java
+// Check
+CheckUtil.Check(object != null, "Occurred Error! Please ask administrator!", RuntimeException.class);
+
+// Null check
+CheckUtil.NullCheck(object, "Occurred Error! Please ask administrator!", MessageException.class);
+
+// String empty check.
+// This type is other parameter type. This case occurred RuntimeException with default string message.
+CheckUtil.EmptyToStringCheck(object);
+
+// Maybe Empty check.
+CheckUtil.EmptyMaybeCheck(MaybeUtil.JustNullable(object));
+
+// Container Check.
+CheckUtil.EmptyContainerCheck(Collections.emptyList());   // Collection
+CheckUtil.EmptyContainerCheck("Test", "Test2");           // Array
+CheckUtil.EmptyContainerCheck(Collections.emptyMap());    // map
+```
