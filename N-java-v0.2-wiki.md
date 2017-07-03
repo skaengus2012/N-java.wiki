@@ -376,3 +376,34 @@ CheckUtil.EmptyContainerCheck(Collections.emptyList());   // Collection
 CheckUtil.EmptyContainerCheck("Test", "Test2");           // Array
 CheckUtil.EmptyContainerCheck(Collections.emptyMap());    // map
 ```
+
+# Between
+I couldn't found the object, which is expressed between A & B.
+So, I made Between and support library.<br/>
+Please reference next.<br/>
+```java
+// Between Instance Create!!!!
+{
+    Between<Integer> between3to7 = Between.Just(3, 7);
+
+    System.out.println("Between 3 to 7 -> contains [4] Test! -> " + between3to7.contains(4) + "\n");
+}
+
+// Between Map
+{
+    System.out.println("Between Map Test");
+
+    BetweenMap<Between<BigDecimal>, String> betweenStringBetweenMap = new BetweenMap<>();
+
+    betweenStringBetweenMap.put(Between.Just(BigDecimal.valueOf(0.0), BigDecimal.valueOf(5.0)), "A");
+    betweenStringBetweenMap.put(Between.Just(BigDecimal.valueOf(5.1), BigDecimal.valueOf(10.0)), "S");
+    betweenStringBetweenMap.put(Between.Just(BigDecimal.valueOf(6.1), BigDecimal.valueOf(13.0)), "S++");
+
+    // BigDecimal map getter.
+    // Return type -> Rx.Maybe
+    betweenStringBetweenMap.getFirst(BigDecimal.valueOf(3.87)).subscribe(grade -> System.out.println("Maybe [3.87] Returns" + grade));
+
+    // List Type Return.
+    System.out.println("List Type [8.7] Returns : " + betweenStringBetweenMap.getToList(BigDecimal.valueOf(8.7)));
+}
+```
